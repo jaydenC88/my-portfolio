@@ -1,80 +1,167 @@
-import React, { useEffect } from 'react';
-import Header from './components/Header';
-import Home from './components/Home';
-import AboutMe from './components/AboutMe';
-import Experience from './components/Experience';
-import Projects from './components/Projects';
-import OtherProjects from './components/OtherProjects';
-import Footer from './components/Footer';
-import Aos from 'aos';
-import 'aos/dist/aos.css';
-import { BrowserRouter as Router } from 'react-router-dom';
-import { Element } from 'react-scroll';
-import './App.css';
+import React, { useState } from 'react';
+import ScrambleText from './ScrambleText';
+import usePrefersReducedMotion from './usePrefersReducedMotion';
+import {
+  EDUCATION,
+  EXPERIENCE,
+  INTRO,
+  NAV,
+  OPEN_SOURCE,
+  PROFILE,
+  PROJECTS,
+} from './content';
 
-function App() {
-  useEffect(() => {
-    Aos.init({ duration: 2000 });
-  }, []);
+const NAME = 'Jia En\nChua';
 
+function External({ href, children }) {
   return (
-    <Router>
-      <div className='App'>
-        <Header></Header>
-        <Element name='home' style={{ background: 'antiquewhite' }}>
-          <Home />
-        </Element>
-        <Element name='about'>
-          <div
-            data-aos='fade-up'
-            data-aos-duration='500'
-            className='app__aboutMe'
-          >
-            <AboutMe />
-          </div>
-        </Element>
-        <Element
-          name='experience'
-          style={{ background: 'rgb(245 255 234 / 77%)' }}
-        >
-          <div
-            data-aos='fade-up'
-            data-aos-duration='500'
-            className='app__experience'
-          >
-            <Experience />
-          </div>
-        </Element>
-        <Element name='project'>
-          <div
-            data-aos='fade-up'
-            data-aos-duration='500'
-            className='app__projects'
-          >
-            <Projects />
-          </div>
-        </Element>
-        <Element name='otherProjects' style={{ background: 'aliceblue' }}>
-          <div
-            data-aos='fade-up'
-            data-aos-duration='500'
-            className='app__otherProjects'
-          >
-            <OtherProjects />
-          </div>
-        </Element>
-        <Element name='footer'>
-          <div
-            data-aos='fade-up'
-            data-aos-duration='500'
-            className='app__projects'
-          >
-            <Footer />
-          </div>
-        </Element>
-      </div>
-    </Router>
+    <a href={href} target="_blank" rel="noreferrer noopener">
+      {children}
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
   );
 }
 
-export default App;
+function Links({ links }) {
+  if (!links || links.length === 0) return null;
+  return (
+    <p className="links">
+      {links.map((link) => (
+        <External key={link.href} href={link.href}>
+          {link.label}
+        </External>
+      ))}
+    </p>
+  );
+}
+
+function HeroName() {
+  const reduce = usePrefersReducedMotion();
+  const [playId, setPlayId] = useState(0);
+
+  if (reduce) {
+    return <h1 className="hero-name">{NAME}</h1>;
+  }
+
+  return (
+    <h1 className="hero-name">
+      <button
+        type="button"
+        className="name-button"
+        onClick={() => setPlayId((n) => n + 1)}
+        aria-label="Jia En Chua"
+      >
+        <ScrambleText text={NAME} playId={playId} />
+      </button>
+    </h1>
+  );
+}
+
+export default function App() {
+  return (
+    <div className="page">
+      <a className="skip" href="#intro">
+        Skip to content
+      </a>
+      <header className="site-header">
+        <div className="wrap header-inner">
+          <a className="wordmark" href="#intro">
+            {PROFILE.name}
+          </a>
+          <nav className="nav-links" aria-label="Page">
+            {NAV.map((item) => (
+              <a key={item.href} href={item.href}>
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section id="intro" className="hero wrap">
+          <p className="eyebrow">Software engineer</p>
+          <HeroName />
+          <p className="lede">{INTRO}</p>
+          <p className="edu">{EDUCATION}</p>
+        </section>
+
+        <section id="experience" className="section">
+          <div className="wrap">
+            <h2 className="kicker">
+              <span>01</span>Experience
+            </h2>
+            <div className="stack">
+              {EXPERIENCE.map((job) => (
+                <article className="role" key={`${job.org}-${job.dates}`}>
+                  <p className="when">{job.dates}</p>
+                  <div>
+                    <h3>{job.role}</h3>
+                    <p className="org">{job.org}</p>
+                    <ul>
+                      {job.points.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="open-source" className="section">
+          <div className="wrap">
+            <h2 className="kicker">
+              <span>02</span>Open source
+            </h2>
+            <div className="stack">
+              {OPEN_SOURCE.map((item) => (
+                <article className="oss" key={item.project}>
+                  <h3>{item.project}</h3>
+                  <Links links={item.links} />
+                  <p>{item.summary}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="projects" className="section">
+          <div className="wrap">
+            <h2 className="kicker">
+              <span>03</span>Projects
+            </h2>
+            <div className="stack">
+              {PROJECTS.map((project) => (
+                <article className="project" key={project.name}>
+                  <div className="project-top">
+                    <h3>{project.name}</h3>
+                    <Links links={project.links} />
+                  </div>
+                  <p className="meta">{project.meta}</p>
+                  <p>{project.summary}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="section">
+          <div className="wrap">
+            <h2 className="kicker">
+              <span>04</span>Contact
+            </h2>
+            <a className="email" href={`mailto:${PROFILE.email}`}>
+              {PROFILE.email}
+            </a>
+            <p className="contact-links">
+              <External href={PROFILE.github}>{PROFILE.githubLabel}</External>
+              <External href={PROFILE.linkedin}>{PROFILE.linkedinLabel}</External>
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+}
