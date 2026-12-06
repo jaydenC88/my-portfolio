@@ -8,19 +8,11 @@ export const PROFILE = {
 };
 
 export const INTRO =
-  'Full-stack software engineer, also known as Jayden. I build clinical systems at Intuitive Surgical and contribute fixes upstream when the tooling gets in the way.';
+  'Full-stack software engineer, also known as Jayden. I build products end to end and send fixes upstream when the tooling gets in the way.';
 
 export const EDUCATION = 'B.S. Computer Engineering, Purdue University, 2018.';
 
 export const EXPERIENCE = [
-  {
-    dates: '2026–Present',
-    role: 'AI Model Evaluator',
-    org: 'DataAnnotation · Freelance',
-    points: [
-      'Designed realistic software-engineering tasks on large open-source repositories to evaluate AI coding agents.',
-    ],
-  },
   {
     dates: '2022–Present',
     role: 'Full Stack Software Engineer',
