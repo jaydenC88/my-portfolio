@@ -8,7 +8,7 @@ export const PROFILE = {
 };
 
 export const INTRO =
-  'Full-stack software engineer, also known as Jayden. I build products end to end and send fixes upstream when the tooling gets in the way.';
+  'Full-stack software engineer, also known as Jayden. I build reliable, large-scale systems end to end, and contribute to the open-source AI tooling they rely on.';
 
 export const EDUCATION = 'B.S. Computer Engineering, Purdue University, 2018.';
 
@@ -18,7 +18,7 @@ export const EXPERIENCE = [
     role: 'Full Stack Software Engineer',
     org: 'Intuitive Surgical',
     points: [
-      'Implemented case-edit functionality that lets surgeons correct a case’s information, cutting clinical sales reps’ case-reconciliation time by 50% (an estimated $6 million in annual labor savings).',
+      'Implemented case-edit functionality that lets surgeons correct a case’s information, cutting clinical sales reps’ case-reconciliation time by 50%.',
       'Re-architected and migrated the legacy data flow to a single source of truth, and worked with cross-functional teams to adopt it, achieving a sub-1-second SLA for showing a case once an operation starts.',
     ],
   },
@@ -42,16 +42,6 @@ export const EXPERIENCE = [
 ];
 
 export const OPEN_SOURCE = [
-  {
-    project: 'pytorch/pytorch',
-    summary: 'Re-enabled ruff PYI024 and PYI036 lint rules.',
-    links: [
-      {
-        label: 'PR 183056',
-        href: 'https://github.com/pytorch/pytorch/pull/183056',
-      },
-    ],
-  },
   {
     project: 'Dao-AILab/quack',
     summary:
